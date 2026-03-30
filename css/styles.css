@@ -71,7 +71,13 @@
 /* ----- RESET ----- */
 
 /* El clásico asterisco (*) que el profe Michael nos indica realizar previo a la estructuración de cajas, esto nos permite asegurar que todos los elementos se alineen correctamente  */
-*,
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 *::before,
 *::after {
   box-sizing: border-box;
@@ -246,16 +252,13 @@ ul {
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 var(--shadow);
 }
-
-
-<
-
-
 /* SECCION 5 - BOTONES */
 
 /*  */
 
 /* ----- BUTTONS ----- */
+
+/* Esta es la clase base o molde para setear como se verán todos los botones de la pagina de aqui para abajo  */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -272,44 +275,52 @@ ul {
   white-space: nowrap;
 }
 
+/* La reacción del botón al pasar el mouse */
+
 .btn:hover {
   transform: translate(-2px, -2px);
   box-shadow: calc(var(--shadow-offset) + 3px) calc(var(--shadow-offset) + 3px) 0 var(--shadow);
 }
 
+/* La reacción del botón al presionarlo */
 .btn:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--shadow);
 }
 
+/* Botón principal */
 .btn--primary {
   background: var(--color-mint);
   color: var(--text);
 }
-
+/* Botón de contorno */
 .btn--outline {
   background: transparent;
   color: var(--text);
 }
-
+/* Botón fantasma */
 .btn--ghost {
   background: transparent;
   color: var(--text);
   border-color: transparent;
   box-shadow: none;
 }
-
+/* Botón fantasma - hover */
 .btn--ghost:hover {
   border-color: var(--border);
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
 }
-
+/* Botón pequeño */
 .btn--small {
   padding: 0.4rem 1rem;
   font-size: 0.85rem;
 }
 
+/* SECCIÓN 6 - BOTONES */
+
 /* ----- SECTION LABELS ----- */
+
+/* Aqui está la configuración del boton texto "SOBRE MI" y "PROYECTOS" */
 .section-label {
   display: inline-block;
   font-family: var(--font-mono);
@@ -324,17 +335,22 @@ ul {
   border-radius: 4px;
 }
 
+/* Una variante de los mismos botones descritos, pero en negro. Ya que el footer tiene negro. */
+
 .section-label--light {
   color: rgba(255, 255, 255, 0.7);
   border-color: rgba(255, 255, 255, 0.5);
 }
 
+/* Aqui configuro todos los H2 */
 .section-heading {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 900;
   line-height: 1.15;
   margin-bottom: 2.5rem;
 }
+
+/*Estos highlights son el subrayado azul menta que hay en los titulos */
 
 .highlight {
   position: relative;
@@ -353,13 +369,16 @@ ul {
   border-radius: 2px;
 }
 
+/* SECCIÓN 7 - HERO */
+
 /* ----- HERO ----- */
 
+/* Texto justificado para mayor placer (y menos TOC) */
 p {
   text-align: justify;
 }
 
-
+/* el hero principal, con sus display flex, margenes y padding par aajustar. */
 .hero {
   min-height: 100svh;
   display: flex;
@@ -371,6 +390,8 @@ p {
   margin: 0 auto;
   gap: 3rem;
 }
+
+/* Bloque de fondo del hero */
 
 .hero__bg-block {
   position: fixed;
@@ -384,11 +405,14 @@ p {
   pointer-events: none;
 }
 
+/* Contenido del hero */
+
 .hero__content {
   flex: 1;
   min-width: 0;
 }
 
+/* Texto de bienvenida en el hero */
 .hero__greeting {
   font-size: 1.1rem;
   font-weight: 700;
@@ -397,6 +421,7 @@ p {
   margin-top: 10px;
 
 }
+/* El nombre del heroe Sergio M Camargo B */
 
 .hero__name {
   font-size: clamp(3.5rem, 9vw, 7rem);
@@ -405,6 +430,7 @@ p {
   margin-bottom: 1rem;
   letter-spacing: -0.03em;
 }
+/* Variante del nombre con contorno */
 
 .hero__name--outline {
 
@@ -412,26 +438,31 @@ p {
 
 }
 
+/* Variante del nombre con relleno */
+
 .hero__name--outline:hover {
   color: var(--text);
   -webkit-text-stroke: 0;
 }
 
+/* Variante del nombre con relleno */
 .hero__name--fill {
   color: var(--text);
   display: block;
 }
-
+/* Título del hero */
 .hero__title {
   font-size: clamp(1.1rem, 2.5vw, 1.4rem);
   color: var(--text-muted);
   margin-bottom: 0.75rem;
 }
+/* Variacion de color  */
 
 .hero__title strong {
   color: var(--text);
 }
 
+/* Subtítulo del hero */
 .hero__sub {
   font-size: 1.5rem;
   color: var(--text-muted);
@@ -439,7 +470,7 @@ p {
   margin-bottom: 2rem;
   max-width: 36ch;
 }
-
+/* Llamada a la acción en el hero */
 .hero__cta {
   display: flex;
   gap: 1rem;
@@ -456,19 +487,20 @@ p {
   align-items: center;
   justify-content: center;
 }
-
+/* Envoltura para el blob animado */
 .blob-wrapper {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
-
+/* Blob animado */
 .blob {
   width: 100%;
   height: 100%;
   animation: blobFloat 8s ease-in-out infinite;
 }
 
+/* Animación para el blob */
 @keyframes blobFloat {
 
   0%,
@@ -481,6 +513,7 @@ p {
   }
 }
 
+/* Envoltura para la imagen del hero */
 .hero__photo-wrapper {
   position: relative;
   z-index: 1;
@@ -493,13 +526,14 @@ p {
   background: var(--bg-alt);
 }
 
+/* Imagen del hero */
 .hero__photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
 }
-
+/* Marcador de posición para la imagen del hero */
 .hero__photo-placeholder,
 .about__photo-placeholder {
   display: none;
@@ -513,19 +547,19 @@ p {
   text-align: center;
   padding: 1rem;
 }
-
+/* Wrapper para la imagen del hero sin foto */
 .hero__photo-wrapper.no-photo .hero__photo {
   display: none;
 }
-
+/* Marcador de posición para la imagen del hero sin foto */
 .hero__photo-wrapper.no-photo .hero__photo-placeholder {
   display: flex;
 }
-
+/* Icono de marcador de posición */
 .placeholder-icon {
   font-size: 2rem;
 }
-
+/* Código */
 code {
   font-family: var(--font-mono);
   font-size: 0.8em;
@@ -535,12 +569,16 @@ code {
   border: 1px solid var(--border);
 }
 
+/* SECCIÓN 8 - ACERCA DE MÍ */
 /* ----- ABOUT ----- */
+
+
 .about {
   padding: 6rem 0;
   background: var(--bg-alt);
 }
 
+/* Grid de contenido */
 .about__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -548,23 +586,23 @@ code {
   align-items: center;
   margin-top: 1rem;
 }
-
+/* Título de la sección */
 .about__heading {
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 900;
   line-height: 1.2;
   margin-bottom: 1.25rem;
 }
-
+/* Texto de la sección */
 .about__text p {
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
-
+/* Botón de la sección */
 .about__text .btn {
   margin-top: 0.5rem;
 }
-
+/* Tarjeta de la sección */
 .about__card {
   border-radius: var(--radius);
   border: 3px solid var(--border);
@@ -574,34 +612,37 @@ code {
   background: var(--bg);
   position: relative;
 }
-
+/* Imagen de la sección */
 .about__photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
 }
-
+/* Wrapper para la imagen de la sección sin foto (antes de subir la foto) */
 .about__card.no-photo .about__photo {
   display: none;
 }
-
+/* Marcador de posición para la imagen de la sección sin foto */
 .about__card.no-photo .about__photo-placeholder {
   display: flex;
   height: 100%;
 }
+
+/* SECCIÓN 9 - PROYECTOS (No son reales, pero sirven para el mockup) */
 
 /* ----- PROJECTS ----- */
 .projects {
   padding: 6rem 0;
 }
 
+/* Grid de contenido */
 .projects__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
 }
-
+/* Tarjeta de proyecto */
 .project-card {
   border: 3px solid var(--border);
   border-radius: var(--radius);
@@ -610,12 +651,12 @@ code {
   background: var(--bg);
   transition: transform var(--transition), box-shadow var(--transition);
 }
-
+/* Efecto hover para la tarjeta de proyecto */
 .project-card:hover {
   transform: translate(-3px, -3px);
   box-shadow: calc(var(--shadow-offset) + 3px) calc(var(--shadow-offset) + 3px) 0 var(--shadow);
 }
-
+/* Barra del navegador */
 .browser-bar {
   display: flex;
   align-items: center;
@@ -624,26 +665,26 @@ code {
   background: var(--bg-alt);
   border-bottom: 2px solid var(--border);
 }
-
+/* Punto de la barra del navegador */
 .dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   border: 1.5px solid var(--border);
 }
-
+/* Color rojo para el punto de la barra del navegador */
 .dot--red {
   background: #ff5f57;
 }
-
+/* Color amarillo para el punto de la barra del navegador */
 .dot--yellow {
   background: #febc2e;
 }
-
+/* Color verde para el punto de la barra del navegador */
 .dot--green {
   background: #28c840;
 }
-
+/* URL de la barra del navegador */
 .browser-bar__url {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -653,7 +694,7 @@ code {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-
+/* Vista previa de la tarjeta de proyecto */
 .project-card__preview {
   height: 150px;
   background: var(--preview-bg, var(--color-mint));
@@ -662,35 +703,35 @@ code {
   justify-content: center;
   opacity: 0.85;
 }
-
+/* Icono de la tarjeta de proyecto */
 .project-card__icon {
   font-size: 3rem;
 }
-
+/* Información de la tarjeta de proyecto */
 .project-card__info {
   padding: 1.25rem;
 }
-
+/* Título de la información de la tarjeta de proyecto */
 .project-card__info h3 {
   font-size: 1.15rem;
   font-weight: 900;
   margin-bottom: 0.5rem;
 }
-
+/* Descripción de la información de la tarjeta de proyecto */
 .project-card__info p {
   font-size: 0.9rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
   line-height: 1.55;
 }
-
+/* Etiquetas de la tarjeta de proyecto */
 .project-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-bottom: 1rem;
 }
-
+/* Etiqueta */
 .tag {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -701,12 +742,14 @@ code {
   background: var(--bg-alt);
   color: var(--text-muted);
 }
-
+/* Enlaces de la tarjeta de proyecto */
 .project-card__links {
   display: flex;
   gap: 0.6rem;
 }
 
+
+/* SECCIÓN 10 - HABILIDADES  */
 /* ----- SKILLS ----- */
 .skills {
   padding: 6rem 0;
@@ -714,17 +757,18 @@ code {
   color: #1a1a1a;
 }
 
+/* Modo oscuro para la sección de habilidades */
 [data-theme="dark"] .skills {
   background: #2a2a1a;
   color: var(--text);
 }
-
+/* Grid de contenido */
 .skills__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 2rem;
 }
-
+/* Grupo de habilidades */
 .skill-group {
   background: var(--bg);
   border: 3px solid var(--border);
@@ -732,7 +776,7 @@ code {
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
   padding: 1.5rem;
 }
-
+/* Título del grupo de habilidades */
 .skill-group__title {
   font-size: 1rem;
   font-weight: 900;
@@ -740,20 +784,20 @@ code {
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--border);
 }
-
+/* Lista de habilidades */
 .skill-list {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
-
+/* Elemento de la lista de habilidades */
 .skill-list li {
   font-size: 0.92rem;
   color: var(--text-muted);
   padding-left: 1rem;
   position: relative;
 }
-
+/* Puntero de la lista de habilidades */
 .skill-list li::before {
   content: '→';
   position: absolute;
@@ -762,6 +806,8 @@ code {
   font-weight: 700;
 }
 
+
+/* SECCIÓN 11 - CONTACTO */
 /* ----- CONTACT ----- */
 .contact {
   padding: 7rem 0;
@@ -770,6 +816,8 @@ code {
   text-align: center;
 }
 
+
+/* Título de la sección de contacto */
 .contact__heading {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 900;
@@ -778,7 +826,7 @@ code {
   margin-bottom: 1.25rem;
   color: var(--bg);
 }
-
+/* Subtítulo de la sección de contacto */
 .contact__sub {
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.65);
@@ -788,7 +836,7 @@ code {
   margin-right: auto;
   line-height: 1.65;
 }
-
+/* Correo electrónico de la sección de contacto */
 .contact__email {
   display: inline-block;
   font-size: clamp(1.1rem, 3vw, 1.5rem);
@@ -799,17 +847,17 @@ code {
   transition: opacity var(--transition);
   margin-bottom: 2.5rem;
 }
-
+/* Enlace de correo electrónico */
 .contact__email:hover {
   opacity: 0.75;
 }
-
+/* Redes sociales de la sección de contacto */
 .contact__social {
   display: flex;
   gap: 1.25rem;
   justify-content: center;
 }
-
+/* Enlace de redes sociales */
 .social-link {
   display: flex;
   align-items: center;
@@ -823,7 +871,7 @@ code {
   transition: color var(--transition), border-color var(--transition),
     transform var(--transition), box-shadow var(--transition);
 }
-
+/* Efecto hover para los enlaces de redes sociales */
 .social-link:hover {
   color: var(--color-mint);
   border-color: var(--color-mint);
@@ -831,7 +879,11 @@ code {
   box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.15);
 }
 
+
+/* SECCIÓN 12- FOOTER */
 /* ----- FOOTER ----- */
+
+/* Configuración del Footer */
 .footer {
   text-align: center;
   padding: 1.5rem 1rem;
@@ -840,18 +892,20 @@ code {
   border-top: 2px solid var(--border);
   background: var(--bg);
 }
-
 /* ----- FADE IN ANIMATION ----- */
+
 .fade-in {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
-
+/* Clase visible para la animación de fade-in */
 .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* La famosa sección @media para hacer responsive el sitio web en todos los dispositivos */
 
 /* ----- RESPONSIVE ----- */
 @media (max-width: 768px) {
